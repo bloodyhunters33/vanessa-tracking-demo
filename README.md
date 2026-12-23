@@ -45,6 +45,9 @@ https://bloodyhunters33.github.io/vanessa-tracking-demo/
 
 Código de ejemplo: `DEMO12345`.
 
+También está disponible el código `TBA337182637385` con seguimiento nacional
+de demostración.
+
 Cuando una consulta pública no encuentra seguimiento nacional, el servidor
 consulta CargoTrack. Si CargoTrack confirma `IN DESTINATION COUNTRY`, el sistema
 crea automáticamente el estado “Recibido en Managua” y muestra la tabla nacional.

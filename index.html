@@ -192,6 +192,7 @@
 
         function getDemoShipments() {
             let shipments;
+            let changed = false;
 
             try {
                 shipments = JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY) || "{}");
@@ -217,6 +218,34 @@
                             .toISOString()
                     }))
                 };
+                changed = true;
+            }
+
+            if (!shipments.TBA337182637385) {
+                const timestamp = new Date().toISOString();
+                shipments.TBA337182637385 = {
+                    code: "TBA337182637385",
+                    currentStatus: "despachado-matagalpa",
+                    updatedAt: timestamp,
+                    history: [
+                        {
+                            status: "recibido-managua",
+                            location: "Managua",
+                            note: "Llegó al país de destino. Seguimiento nacional iniciado.",
+                            timestamp: new Date(Date.now() - 7200000).toISOString()
+                        },
+                        {
+                            status: "despachado-matagalpa",
+                            location: "Managua",
+                            note: "Paquete despachado hacia Matagalpa.",
+                            timestamp: new Date(Date.now() - 3600000).toISOString()
+                        }
+                    ]
+                };
+                changed = true;
+            }
+
+            if (changed) {
                 localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(shipments));
             }
 
