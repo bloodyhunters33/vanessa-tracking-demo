@@ -137,7 +137,7 @@
                 <h2>Acceso para administrador</h2>
                 <p>Ingresa la contraseña configurada en el servidor.</p>
                 <p id="demo-admin-note" class="admin-help" hidden>
-                    Demostración pública: usa la contraseña <strong>demo</strong>.
+                    Demostración pública: usa la contraseña <strong>admin1234</strong>.
                 </p>
                 <form id="admin-login-form">
                     <label for="admin-password">Contraseña</label>
@@ -180,7 +180,7 @@
     <script>
         const DEMO_MODE = location.hostname.endsWith("github.io") ||
             new URLSearchParams(location.search).has("demo");
-        const DEMO_PASSWORD = "demo";
+        const DEMO_PASSWORD = "admin1234";
         const DEMO_STORAGE_KEY = "vanessaDemoShipments";
         const STATUS_LABELS = {
             "recibido-managua": "Recibido en Managua",

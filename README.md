@@ -34,7 +34,7 @@ servidor debe usar HTTPS y la variable `ADMIN_PASSWORD` debe mantenerse privada.
 ## Demostración en GitHub Pages
 
 GitHub Pages no ejecuta PHP. Para la muestra pública, la página usa datos locales
-del navegador y la contraseña de demostración `demo`. Esta versión no debe
+del navegador y la contraseña de demostración `admin1234`. Esta versión no debe
 usarse como administración real.
 
 La URL de la demostración será:
