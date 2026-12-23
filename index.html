@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rastreo internacional y nacional de paquetes Vanessa.">
+    <title>Vanessa | Compra y paquetería internacional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#inicio" aria-label="Vanessa, ir al inicio">
+            <span class="brand-name">VANESSA<span>®</span></span>
+            <span class="brand-slogan">Compra y paquetería internacional</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+            Menú
+        </button>
+
+        <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Sobre nosotros</a>
+            <a href="#tracking">Tracking</a>
+            <button class="admin-link" type="button" onclick="abrirAdmin()">Acceso Admin</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">Compra y paquetería internacional</span>
+                <h1>Tu paquete está más cerca</h1>
+                <p>
+                    Consulta el recorrido internacional de tu compra y, cuando llegue a Nicaragua,
+                    sigue cada paso hasta la entrega en Matagalpa.
+                </p>
+                <a class="primary-link" href="#tracking">Rastrear mi paquete</a>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="package-icon">📦</div>
+                <div class="route-line"></div>
+                <span>Managua</span>
+                <span>Matagalpa</span>
+            </div>
+        </section>
+
+        <section id="nosotros" class="section about-section">
+            <div class="section-heading">
+                <span class="eyebrow">Sobre nosotros</span>
+                <h2>Una conexión segura desde el origen hasta tus manos</h2>
+                <p>
+                    Vanessa facilita compras internacionales y continúa el seguimiento nacional
+                    una vez que tu paquete llega a Nicaragua.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-icon">🌎</span>
+                    <h3>Rastreo internacional</h3>
+                    <p>Consulta el recorrido de tu compra mediante CargoTrack.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon">🇳🇮</span>
+                    <h3>Seguimiento nacional</h3>
+                    <p>Conoce el proceso desde que el paquete llega a Managua.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon">✓</span>
+                    <h3>Entrega informada</h3>
+                    <p>Consulta ubicación, fecha y estado actualizado de tu envío.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="tracking" class="section tracking-section">
+            <div class="section-heading">
+                <span class="eyebrow">Tracking</span>
+                <h2>Rastrea tu paquete</h2>
+                <p>Ingresa el código único que te proporcionó Vanessa.</p>
+            </div>
+
+            <div class="search-box">
+                <label for="codigo">Código de seguimiento</label>
+                <div class="search-row">
+                    <input type="text" id="codigo" placeholder="Ej. TBA337182637385" autocomplete="off">
+                    <button type="button" onclick="consultar()">Rastrear paquete →</button>
+                </div>
+                <small>Si el paquete aún no tiene seguimiento nacional, se abrirá CargoTrack.</small>
+                <div class="tracking-result" id="tracking-result" aria-live="polite"></div>
+            </div>
+
+            <div class="national-steps">
+                <article><span>1</span><div><strong>Recibido en Managua</strong><small>Ingreso a bodega nacional.</small></div></article>
+                <article><span>2</span><div><strong>Despachado a Matagalpa</strong><small>En traslado.</small></div></article>
+                <article><span>3</span><div><strong>Recibido en Matagalpa</strong><small>Recepción en sucursal.</small></div></article>
+                <article><span>4</span><div><strong>Entregado al cliente</strong><small>Finalización del envío.</small></div></article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <strong>VANESSA</strong>
+        <p>Compra y paquetería internacional</p>
+        <p>Dando la vuelta al mundo por tus paquetes.</p>
+    </footer>
+
+    <div class="modal" id="cargo-modal">
+        <div class="modal-content cargo-modal-content">
+            <div class="modal-header">
+                <strong>Vanessa | Rastreo internacional</strong>
+                <button type="button" onclick="cerrarCargo()">Cerrar ✕</button>
+            </div>
+            <form id="cargo-form" action="https://gc.cargotrack.net/m/track.asp" method="post" target="cargoFrame" hidden>
+                <input type="hidden" name="action2" value="process">
+                <input type="hidden" name="track" id="cargo-track">
+            </form>
+            <div class="iframe-container">
+                <iframe id="cargoFrame" title="Consulta CargoTrack" name="cargoFrame" src="about:blank"></iframe>
+            </div>
+            <div class="fallback">
+                ¿No aparece CargoTrack?
+                <a href="https://gc.cargotrack.net/m/track.asp" target="_blank" rel="noopener">Abrir sistema externo</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="admin-modal">
+        <div class="modal-content admin-modal-content">
+            <div class="modal-header">
+                <strong>Vanessa | Administración</strong>
+                <button type="button" onclick="cerrarAdmin()">Cerrar ✕</button>
+            </div>
+
+            <div id="admin-login" class="admin-view">
+                <h2>Acceso para administrador</h2>
+                <p>Ingresa la contraseña configurada en el servidor.</p>
+                <p id="demo-admin-note" class="admin-help" hidden>
+                    Demostración pública: usa la contraseña <strong>demo</strong>.
+                </p>
+                <form id="admin-login-form">
+                    <label for="admin-password">Contraseña</label>
+                    <input type="password" id="admin-password" autocomplete="current-password" required>
+                    <button type="submit">Ingresar</button>
+                </form>
+                <div id="admin-login-message" class="admin-message" aria-live="polite"></div>
+            </div>
+
+            <div id="admin-panel" class="admin-view" hidden>
+                <h2>Actualizar seguimiento nacional</h2>
+                <p>Selecciona el código y el nuevo estado del paquete.</p>
+                <p class="admin-help">Puedes seleccionar un estado anterior para corregir una configuración errónea.</p>
+                <form id="update-form">
+                    <label for="admin-code">Código de seguimiento</label>
+                    <input id="admin-code" required placeholder="TBA337182637385">
+
+                    <label for="admin-status">Nuevo estado</label>
+                    <select id="admin-status" required>
+                        <option value="recibido-managua">Recibido en Managua</option>
+                        <option value="despachado-matagalpa">Despachado a Matagalpa</option>
+                        <option value="recibido-matagalpa">Recibido en Matagalpa</option>
+                        <option value="entregado">Entregado al cliente</option>
+                    </select>
+
+                    <label for="admin-location">Ubicación</label>
+                    <input id="admin-location" required value="Managua">
+
+                    <label for="admin-note">Nota</label>
+                    <textarea id="admin-note" required rows="3">Paquete recibido en bodega nacional.</textarea>
+
+                    <button type="submit">Guardar estado</button>
+                    <button class="secondary-button" type="button" onclick="cerrarSesionAdmin()">Cerrar sesión</button>
+                </form>
+                <div id="admin-update-message" class="admin-message" aria-live="polite"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEMO_MODE = location.hostname.endsWith("github.io") ||
+            new URLSearchParams(location.search).has("demo");
+        const DEMO_PASSWORD = "demo";
+        const DEMO_STORAGE_KEY = "vanessaDemoShipments";
+        const STATUS_LABELS = {
+            "recibido-managua": "Recibido en Managua",
+            "despachado-matagalpa": "Despachado a Matagalpa",
+            "recibido-matagalpa": "Recibido en Matagalpa",
+            "entregado": "Entregado al cliente"
+        };
+        const STATUS_ORDER = Object.keys(STATUS_LABELS);
+
+        function getDemoShipments() {
+            let shipments;
+
+            try {
+                shipments = JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY) || "{}");
+            } catch {
+                shipments = {};
+            }
+
+            if (!shipments.DEMO12345) {
+                const timestamp = new Date().toISOString();
+                shipments.DEMO12345 = {
+                    code: "DEMO12345",
+                    currentStatus: "entregado",
+                    updatedAt: timestamp,
+                    history: STATUS_ORDER.map((status, index) => ({
+                        status,
+                        location: index === 0
+                            ? "Managua"
+                            : "Matagalpa",
+                        note: index === 0
+                            ? "Llegó al país de destino. Seguimiento nacional iniciado."
+                            : STATUS_LABELS[status],
+                        timestamp: new Date(Date.now() - (STATUS_ORDER.length - index) * 3600000)
+                            .toISOString()
+                    }))
+                };
+                localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(shipments));
+            }
+
+            return shipments;
+        }
+
+        function saveDemoShipment(shipment) {
+            const shipments = getDemoShipments();
+            shipments[shipment.code] = shipment;
+            localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(shipments));
+        }
+
+        function updateDemoShipment(payload) {
+            const code = normalizarCodigo(payload.code);
+            const shipments = getDemoShipments();
+            const existing = shipments[code];
+            const newIndex = STATUS_ORDER.indexOf(payload.status);
+            let history = existing && Array.isArray(existing.history)
+                ? existing.history
+                : [];
+
+            if (existing) {
+                const currentIndex = STATUS_ORDER.indexOf(existing.currentStatus);
+                if (currentIndex !== -1 && newIndex < currentIndex) {
+                    history = history.filter((entry) => {
+                        const entryIndex = STATUS_ORDER.indexOf(entry.status);
+                        return entryIndex !== -1 && entryIndex <= newIndex;
+                    });
+                }
+            }
+
+            history.push({
+                status: payload.status,
+                location: payload.location,
+                note: payload.note,
+                timestamp: new Date().toISOString()
+            });
+
+            const shipment = {
+                code,
+                currentStatus: payload.status,
+                history,
+                updatedAt: new Date().toISOString()
+            };
+            saveDemoShipment(shipment);
+            return shipment;
+        }
+
+        function normalizarCodigo(codigo) {
+            return codigo.toUpperCase().replace(/[^A-Z0-9-]/g, "");
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        async function consultar() {
+            const codigo = normalizarCodigo(document.getElementById("codigo").value.trim());
+            if (!codigo) {
+                alert("Introduce tu código de rastreo.");
+                return;
+            }
+
+            document.getElementById("codigo").value = codigo;
+            const result = document.getElementById("tracking-result");
+            result.classList.add("active");
+            result.innerHTML = "<p>Consultando seguimiento nacional...</p>";
+
+            if (DEMO_MODE) {
+                const shipment = getDemoShipments()[codigo];
+                if (shipment) {
+                    mostrarSeguimientoNacional(shipment);
+                } else {
+                    result.classList.remove("active");
+                    consultarInternacional(codigo);
+                }
+                return;
+            }
+
+            try {
+                const response = await fetch("api.php?code=" + encodeURIComponent(codigo), {
+                    cache: "no-store"
+                });
+
+                if (response.status === 404) {
+                    result.classList.remove("active");
+                    consultarInternacional(codigo);
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error("No se pudo consultar el seguimiento.");
+                }
+
+                const data = await response.json();
+                mostrarSeguimientoNacional(data.shipment);
+            } catch (error) {
+                result.innerHTML = '<div class="result-message">' +
+                    escapeHtml(error.message) + "</div>";
+            }
+        }
+
+        function mostrarSeguimientoNacional(shipment) {
+            const result = document.getElementById("tracking-result");
+            const currentIndex = STATUS_ORDER.indexOf(shipment.currentStatus);
+            const historyByStatus = {};
+
+            shipment.history.forEach((item) => {
+                historyByStatus[item.status] = item;
+            });
+
+            const rows = STATUS_ORDER.map((status, index) => {
+                const item = historyByStatus[status];
+                const isFinalDelivery = status === "entregado" && index === currentIndex;
+                const state = isFinalDelivery
+                    ? "complete"
+                    : index < currentIndex
+                        ? "complete"
+                        : index === currentIndex
+                            ? "active"
+                            : "pending";
+                const date = item ? new Date(item.timestamp).toLocaleString("es-NI") : "";
+                const statusText = state === "complete"
+                    ? "Completado"
+                    : state === "active"
+                        ? "Actual"
+                        : "Pendiente";
+
+                return '<tr class="' + state + '">' +
+                    '<td data-label="Estado"><span class="status-name">' +
+                    escapeHtml(STATUS_LABELS[status]) + '</span><span class="status-detail">' +
+                    (item ? escapeHtml(item.note) : "Aún no se ha registrado.") +
+                    '</span></td><td data-label="Ubicación">' +
+                    (item ? escapeHtml(item.location) : "—") +
+                    '</td><td data-label="Fecha">' + (date ? escapeHtml(date) : "—") +
+                    '</td><td data-label="Situación"><span class="status-badge ' + state + '">' +
+                    escapeHtml(statusText) + "</span></td></tr>";
+            }).join("");
+
+            result.innerHTML =
+                '<h2>Seguimiento nacional</h2>' +
+                '<div class="result-code">Código: ' + escapeHtml(shipment.code) + '</div>' +
+                '<div class="tracking-table-wrapper"><table class="tracking-table">' +
+                '<thead><tr><th>Estado</th><th>Ubicación</th><th>Fecha</th><th>Situación</th></tr></thead>' +
+                '<tbody>' + rows + '</tbody></table></div>' +
+                '<div class="result-message">Estado actual: <strong>' +
+                escapeHtml(STATUS_LABELS[shipment.currentStatus]) + "</strong></div>";
+        }
+
+        function consultarInternacional(codigo) {
+            const value = normalizarCodigo(codigo || document.getElementById("codigo").value.trim());
+            if (!value) {
+                alert("Introduce tu código de rastreo.");
+                return;
+            }
+
+            document.getElementById("codigo").value = value;
+            document.getElementById("cargo-track").value = value;
+            document.getElementById("cargo-modal").classList.add("active");
+            document.getElementById("cargo-form").submit();
+        }
+
+        function cerrarCargo() {
+            document.getElementById("cargo-modal").classList.remove("active");
+            document.getElementById("cargoFrame").src = "about:blank";
+        }
+
+        function abrirAdmin() {
+            document.getElementById("admin-modal").classList.add("active");
+            document.getElementById("demo-admin-note").hidden = !DEMO_MODE;
+            const password = sessionStorage.getItem("vanessaAdminPassword");
+            if (password) {
+                mostrarPanelAdmin();
+            } else {
+                mostrarLoginAdmin();
+            }
+        }
+
+        function cerrarAdmin() {
+            document.getElementById("admin-modal").classList.remove("active");
+        }
+
+        function mostrarLoginAdmin() {
+            document.getElementById("admin-login").hidden = false;
+            document.getElementById("admin-panel").hidden = true;
+            document.getElementById("admin-password").focus();
+        }
+
+        function mostrarPanelAdmin() {
+            document.getElementById("admin-login").hidden = true;
+            document.getElementById("admin-panel").hidden = false;
+        }
+
+        function cerrarSesionAdmin() {
+            sessionStorage.removeItem("vanessaAdminPassword");
+            document.getElementById("admin-update-message").textContent = "";
+            mostrarLoginAdmin();
+        }
+
+        document.getElementById("admin-login-form").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const password = document.getElementById("admin-password").value;
+            const message = document.getElementById("admin-login-message");
+            message.textContent = "Verificando...";
+
+            try {
+                if (DEMO_MODE) {
+                    if (password !== DEMO_PASSWORD) {
+                        throw new Error("Contraseña de demostración inválida.");
+                    }
+                    sessionStorage.setItem("vanessaAdminPassword", password);
+                    document.getElementById("admin-password").value = "";
+                    message.textContent = "";
+                    mostrarPanelAdmin();
+                    return;
+                }
+
+                const response = await fetch("api.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + password
+                    },
+                    body: JSON.stringify({ action: "login" })
+                });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Contraseña inválida.");
+                }
+
+                sessionStorage.setItem("vanessaAdminPassword", password);
+                document.getElementById("admin-password").value = "";
+                message.textContent = "";
+                mostrarPanelAdmin();
+            } catch (error) {
+                message.textContent = error.message;
+            }
+        });
+
+        document.getElementById("update-form").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const password = sessionStorage.getItem("vanessaAdminPassword");
+            const message = document.getElementById("admin-update-message");
+
+            if (!password) {
+                cerrarSesionAdmin();
+                return;
+            }
+
+            const payload = {
+                code: document.getElementById("admin-code").value.trim(),
+                status: document.getElementById("admin-status").value,
+                location: document.getElementById("admin-location").value.trim(),
+                note: document.getElementById("admin-note").value.trim()
+            };
+
+            try {
+                if (DEMO_MODE) {
+                    const shipment = updateDemoShipment(payload);
+                    message.textContent = "Estado guardado para " + shipment.code +
+                        " (" + STATUS_LABELS[shipment.currentStatus] + ").";
+                    return;
+                }
+
+                const response = await fetch("api.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + password
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "No se pudo actualizar.");
+                }
+
+                message.textContent = "Estado guardado para " + data.shipment.code +
+                    " (" + STATUS_LABELS[data.shipment.currentStatus] + ").";
+            } catch (error) {
+                message.textContent = error.message;
+            }
+        });
+
+        document.querySelector(".menu-toggle").addEventListener("click", (event) => {
+            const nav = document.getElementById("main-nav");
+            const isOpen = nav.classList.toggle("open");
+            event.currentTarget.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        document.querySelectorAll(".main-nav a").forEach((link) => {
+            link.addEventListener("click", () => {
+                document.getElementById("main-nav").classList.remove("open");
+            });
+        });
+
+        if (window.location.hash === "#admin") {
+            abrirAdmin();
+        }
+    </script>
+</body>
+</html>
